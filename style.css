@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+    --font-family: 'Inter', sans-serif;
+    
+    /* Light Theme */
+    --bg-color-light: #f8f9fa;
+    --primary-color-light: #ffffff;
+    --secondary-color-light: #f1f3f5;
+    --accent-color-light: #6741d9;
+    --text-color-light: #212529;
+    --text-color-secondary-light: #868e96;
+    --border-color-light: #dee2e6;
+    --shadow-color-light: rgba(0, 0, 0, 0.06);
+
+    /* Dark Theme */
+    --bg-color-dark: #1a1b1e;
+    --primary-color-dark: #2c2e33;
+    --secondary-color-dark: #25262b;
+    --accent-color-dark: #845ef7;
+    --text-color-dark: #e9ecef;
+    --text-color-secondary-dark: #909296;
+    --border-color-dark: #495057;
+    --shadow-color-dark: rgba(0, 0, 0, 0.2);
+}
+
+body {
+    --bg-color: var(--bg-color-light);
+    --primary-color: var(--primary-color-light);
+    --secondary-color: var(--secondary-color-light);
+    --accent-color: var(--accent-color-light);
+    --text-color: var(--text-color-light);
+    --text-color-secondary: var(--text-color-secondary-light);
+    --border-color: var(--border-color-light);
+    --shadow-color: var(--shadow-color-light);
+
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 4vh 2vw;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme {
+    --bg-color: var(--bg-color-dark);
+    --primary-color: var(--primary-color-dark);
+    --secondary-color: var(--secondary-color-dark);
+    --accent-color: var(--accent-color-dark);
+    --text-color: var(--text-color-dark);
+    --text-color-secondary: var(--text-color-secondary-dark);
+    --border-color: var(--border-color-dark);
+    --shadow-color: var(--shadow-color-dark);
+}
+
+.app-container {
+    background-color: var(--primary-color);
+    padding: 32px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 580px;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    transition: background-color 0.3s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+h1 {
+    color: var(--text-color);
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+#themeSwitcher {
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+#themeSwitcher:hover {
+    transform: scale(1.1) rotate(15deg);
+    border-color: var(--accent-color);
+}
+
+.input-container {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.date-input-container {
+    display: none;
+    flex-grow: 1;
+}
+
+.date-input-container.visible {
+    display: block;
+}
+
+#dueDateInput {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+#dueDateInput:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 20%, transparent);
+}
+
+#taskInput {
+    flex-grow: 1;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 20%, transparent);
+}
+
+#addButton,
+#toggleDate {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+#addButton:hover,
+#toggleDate:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: var(--primary-color);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+li.priority-high {
+    border-left: 4px solid #fa5252;
+}
+li.priority-medium {
+    border-left: 4px solid #fcc419;
+}
+li.priority-low {
+    border-left: 4px solid #4dabf7;
+}
+
+li.dragging {
+    opacity: 0.5;
+    transform: scale(1.02);
+    background: var(--secondary-color);
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-color-secondary);
+    border-radius: 50%;
+    margin-right: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.task-text {
+    flex-grow: 1;
+    font-weight: 500;
+    cursor: text;
+    padding-right: 10px;
+}
+
+.due-date-display {
+    font-size: 12px;
+    color: var(--text-color-secondary);
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+li.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-color-secondary);
+}
+
+li.completed {
+    opacity: 0.7;
+    background-color: var(--secondary-color);
+}
+
+li.completed .checkbox {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.checkbox::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+li.completed .checkbox::after {
+    opacity: 1;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+li:hover .task-actions {
+    opacity: 1;
+}
+
+.task-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color-secondary);
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.task-actions button:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.delete-btn:hover {
+    color: #fa5252 !important;
+}
+
+.filters, .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filters button, .controls button {
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+    color: var(--text-color-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filters button:hover, .controls button:hover {
+    background-color: color-mix(in srgb, var(--secondary-color) 80%, black);
+    color: var(--text-color);
+}
+
+.filters button.active {
+    background-color: color-mix(in srgb, var(--accent-color) 15%, transparent);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.controls button:hover {
+    color: var(--text-color);
+}
+
+.controls #clearAll:hover {
+    background-color: #fa5252;
+    color: white;
+    border-color: #fa5252;
+}
+
+/* Animation for task entry/exit */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.task-entering {
+    animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+}
+.task-exiting {
+    animation: slideOut 0.3s ease forwards;
+}
+
+/* Edit input style */
+.edit-input {
+    flex-grow: 1;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 15px;
+    font-family: var(--font-family);
+    font-weight: 500;
+}
+.edit-input:focus {
+    outline: none;
+}
+
+/* Media Queries */
+@media (max-width: 640px) {
+    body {
+        padding: 0;
+    }
+    .app-container {
+        border-radius: 0;
+        box-shadow: none;
+        padding: 24px;
+        min-height: 100vh;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    .task-actions {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: 16px;
+    }
+    h1 {
+        font-size: 22px;
+    }
+    .filters, .controls {
+        gap: 6px;
+    }
+    .filters button, .controls button {
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+    li {
+        padding: 10px 12px;
+    }
+}
